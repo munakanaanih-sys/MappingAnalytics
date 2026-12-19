@@ -445,7 +445,11 @@ const BAND_DEFAULTS = { 3: [40, 70], 4: [40, 60, 80], 5: [40, 55, 70, 85], 6: [4
 $('#bandCount').onchange = () => { S.bounds = BAND_DEFAULTS[$('#bandCount').value].slice(); renderBounds(); };
 renderBounds();
 $('#date').value = new Date().toLocaleDateString('en-GB');
-$('#subject').addEventListener('change', () => { $('#lang').value = $('#subject').value === 'ar' ? 'ar' : 'he'; });
+const FOOTERS = { ar: 'إعداد المرشدة: منى مصطفى', he: 'הכינה המדריכה: מונא מוסטפא' };
+function syncFooter() { const f = $('#footer'); if (!f.value.trim() || Object.values(FOOTERS).includes(f.value.trim())) f.value = FOOTERS[$('#lang').value] || FOOTERS.he; }
+$('#subject').addEventListener('change', () => { $('#lang').value = $('#subject').value === 'ar' ? 'ar' : 'he'; syncFooter(); });
+$('#lang').addEventListener('change', syncFooter);
+syncFooter();
 
 /* ====================== Excel parsing ====================== */
 const RX = {
@@ -1384,7 +1388,7 @@ function readCfg() {
   return {
     coord: $('#coord').value.trim(), assessor: $('#assessor').value.trim(), school: $('#school').value.trim(), subject: $('#subject').value, lang: $('#lang').value,
     maxPages: Math.max(2, parseInt($('#maxPages').value) || 10), grades: [...document.querySelectorAll('input[name=grade]:checked')].map(x => +x.value),
-    bounds: S.bounds.slice(), skLow: parseFloat($('#skLow').value) || 55, skHigh: parseFloat($('#skHigh').value) || 75, footer: $('#footer').value.trim() || 'הכינה המדריכה: מונא מוסטפא', date: $('#date').value.trim()
+    bounds: S.bounds.slice(), skLow: parseFloat($('#skLow').value) || 55, skHigh: parseFloat($('#skHigh').value) || 75, footer: $('#footer').value.trim() || FOOTERS[$('#lang').value] || FOOTERS.he, date: $('#date').value.trim()
   };
 }
 function loadWorkbook(wb, label, isDemo) {
