@@ -1,4 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="author" content="منى مصطفى · Muna Mustafa">
+<meta name="copyright" content="© 2026 Muna Mustafa. All rights reserved.">
 <title>ومضات ذكية – تحليل المسوحات الصفية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap">
@@ -202,7 +204,7 @@ ul.clean{margin:0;padding-inline-start:20px}
         <div class="grid2" style="margin-top:12px">
           <label class="f"><span data-t="skLowL"></span><input type="number" id="skLow" value="55" min="1" max="99"></label>
           <label class="f"><span data-t="skHighL"></span><input type="number" id="skHigh" value="75" min="1" max="99"></label>
-          <label class="f"><span data-t="footerL"></span><input type="text" id="footer" value="הכינה המדריכה: מונא מוסטפא" dir="rtl"></label>
+          <label class="f"><span data-t="footerL"></span><input type="text" id="footer" value="הבזקים חכמים עם מונא מוסטפא" dir="rtl"></label>
           <label class="f"><span data-t="dateL"></span><input type="text" id="date"></label>
         </div>
       </details>
@@ -445,7 +447,7 @@ const BAND_DEFAULTS = { 3: [40, 70], 4: [40, 60, 80], 5: [40, 55, 70, 85], 6: [4
 $('#bandCount').onchange = () => { S.bounds = BAND_DEFAULTS[$('#bandCount').value].slice(); renderBounds(); };
 renderBounds();
 $('#date').value = new Date().toLocaleDateString('en-GB');
-const FOOTERS = { ar: 'إعداد المرشدة: منى مصطفى', he: 'הכינה המדריכה: מונא מוסטפא' };
+const FOOTERS = { ar: 'ومضات ذكية مع منى مصطفى', he: 'הבזקים חכמים עם מונא מוסטפא' };
 function syncFooter() { const f = $('#footer'); if (!f.value.trim() || Object.values(FOOTERS).includes(f.value.trim())) f.value = FOOTERS[$('#lang').value] || FOOTERS.he; }
 $('#subject').addEventListener('change', () => { $('#lang').value = $('#subject').value === 'ar' ? 'ar' : 'he'; syncFooter(); });
 $('#lang').addEventListener('change', syncFooter);
@@ -1541,4 +1543,15 @@ window.__S = S; // for testing
 { let l0 = 'ar'; try { l0 = localStorage.getItem('ss_lang') || 'ar'; } catch (e) { } applyLang(l0); }
 </script>
 
+<script>/* © 2026 منى مصطفى (Muna Mustafa) · ومضات ذكية · جميع الحقوق محفوظة · All rights reserved */
+(function(){if(document.getElementById("wm-rights"))return;
+var X={ar:["© 2026 منى مصطفى · ومضات ذكية · جميع الحقوق محفوظة","شروط الاستخدام"],he:["© 2026 מונא מוסטפא · הבזקים חכמים · כל הזכויות שמורות","תנאי שימוש"],en:["© 2026 Muna Mustafa · Smart Flashes · All rights reserved","Terms of use"]};
+var st=document.createElement("style");st.textContent="@media print{#wm-rights{display:none!important}}";document.head.appendChild(st);
+var el=document.createElement("div");el.id="wm-rights";
+el.style.cssText="background:#12324a;color:#dfe7ee;text-align:center;padding:10px 14px;font-size:13px;line-height:1.6;font-family:inherit;position:relative;z-index:1;width:100%;box-sizing:border-box;flex:none;grid-column:1/-1";
+var a=document.createElement("a");a.target="_blank";a.rel="noopener";a.style.cssText="color:#f2c063;font-weight:700;text-decoration:underline";
+var s=document.createElement("span");el.appendChild(s);el.appendChild(a);
+function t(){var l=(document.documentElement.lang||"ar").slice(0,2),x=X[l]||X.ar;if(!X[l])l="ar";el.dir=l=="en"?"ltr":"rtl";s.textContent=x[0]+" · ";a.textContent=x[1];a.href="https://munakanaanih-sys.github.io/Smart_Flashes_with_muna/?lang="+l+"#/terms";}
+t();document.body.appendChild(el);
+new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body></html>
